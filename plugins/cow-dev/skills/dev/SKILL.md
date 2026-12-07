@@ -11,6 +11,8 @@ Item: $ARGUMENTS
 
 Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md` and the specs format in `${CLAUDE_PLUGIN_ROOT}/references/specs-format.md`. Run the phases in order. Never pass a gate without the user's explicit choice.
 
+**Setup check** first: if `backlog/backlog.md`, `specs/spec.md`, or `docs/` is missing, stop and suggest `/cow-dev:init`.
+
 ## Phases
 
 ### 1. Plan

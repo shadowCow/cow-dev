@@ -23,7 +23,7 @@ specs/
 - One `spec.md` per node; children are subfolders.
 - Decompose by **capability** (what users can do), not by component.
 - Upper levels hold intent and decisions; leaves hold concrete user interactions.
-- If `specs/` is missing, create `specs/spec.md`.
+- `/cow-dev:init` creates the root `specs/spec.md`.
 
 ## Inheritance
 

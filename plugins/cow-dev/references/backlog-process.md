@@ -13,7 +13,7 @@ docs/                    # developer docs: conventions, how to build/test/run to
 specs/                   # living description of product behavior
 ```
 
-If `backlog/` is missing, create it with this layout. `backlog/README.md`:
+`/cow-dev:init` creates this layout: `backlog.md` with `Next id: 0001` and empty sections, and `backlog/README.md`:
 
 ```md
 # Backlog

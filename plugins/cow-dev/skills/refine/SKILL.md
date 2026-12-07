@@ -11,6 +11,8 @@ Item: $ARGUMENTS
 
 Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md`. Never pass the gate without the user's explicit choice.
 
+**Setup check** first: if `backlog/backlog.md`, `specs/spec.md`, or `docs/` is missing, stop and suggest `/cow-dev:init`.
+
 ## Steps
 1. Read the item (its `backlog/backlog.md` entry and `backlog/items/<item-id>.md`), plus relevant `specs/`, `docs/`, and code.
 2. Ask clarifying questions until nothing important is ambiguous.
