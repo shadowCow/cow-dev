@@ -25,17 +25,25 @@ extra context or a breakdown for a single item. Process: managed by the
 
 ## Items
 
-- Every item has a **unique kebab-case id** that is also a valid filename. Ids are never reused while the item exists.
+- Every item id is `NNNN-short-name`: a 4-digit, zero-padded number plus a short kebab-case name, e.g. `0042-stable-user-ids`. The number alone (`#0042`) also identifies the item.
+- Numbers come from the `Next id` counter in `backlog.md`, starting at `0001`. They are **never reused** for the life of the project, even after an item is deleted.
 - A `backlog.md` entry is the id plus one or two sentences. More context goes in `items/<item-id>.md`, linked from the entry:
 
   ```md
-  1. **`stable-user-ids`** — Derive user ids from normalized usernames so history survives a restart.
-     [details](items/stable-user-ids.md)
+  1. **`0042-stable-user-ids`** — Derive user ids from normalized usernames so history survives a restart.
+     [details](items/0042-stable-user-ids.md)
   ```
 
 ## `backlog.md`
 
-Two sections, in order:
+Starts with the counter line, then two sections:
+
+```md
+# Backlog
+
+Next id: 0043
+```
+
 
 1. **In progress**: items being worked on now. Order doesn't matter.
 2. **Backlog**: everything not started, in **priority order** (top = next). Use `1.` for every entry.
@@ -52,7 +60,7 @@ Anything bigger should be refined into smaller pieces.
 
 ## Lifecycle
 
-- **Add**: insert the entry at its priority position in **Backlog**. Add `items/<item-id>.md` only if needed.
+- **Add**: take the `Next id` number and increment the counter. Insert the entry at its priority position in **Backlog**. Add `items/<item-id>.md` only if needed.
 - **Refine**: break an item down by either or both:
   - **children**: a `## Breakdown` section in the item's file (create the file if needed);
   - **follow-ups**: independent new top-level items with their own entries/files.
@@ -65,7 +73,7 @@ Anything bigger should be refined into smaller pieces.
 
 ## Breakdowns
 
-One ordered, **flat** checklist in the item's file. Each sub-item has a kebab-case id unique within the file:
+One ordered, **flat** checklist in the item's file. Each sub-item has a short kebab-case name, unique within the file (no number):
 
 | Box   | Status      |
 | ----- | ----------- |
@@ -83,5 +91,5 @@ One ordered, **flat** checklist in the item's file. Each sub-item has a kebab-ca
 
 - Sub-items run top to bottom unless a note says otherwise.
 - Done sub-items stay `[x]` until the whole item is complete.
-- A sub-item that is too big becomes a new top-level item, linked from the sub-item — no nested breakdowns.
-- Refer to a sub-item as `<item-id>/<sub-item-id>`.
+- A sub-item that is too big becomes a new top-level item (new id), linked from the sub-item — no nested breakdowns.
+- Refer to a sub-item as `<item-id>/<sub-item-name>`, e.g. `0042-stable-user-ids/rejoin-ui` or `#0042/rejoin-ui`.

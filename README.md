@@ -19,7 +19,7 @@ cow-dev/
         │   └── backlog-process.md  # backlog rules shared by the skills
         ├── skills/
         │   ├── refine/SKILL.md     # /cow-dev:refine <item-id>
-        │   └── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-id>
+        │   └── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-name>
         └── agents/               # agents/<agent-name>.md
 ```
 

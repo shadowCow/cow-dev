@@ -1,7 +1,7 @@
 ---
 name: dev
 description: Gated workflow for implementing a backlog item — plan, specs (if behavior changes), code, docs, cleanup — with user approval at each gate.
-argument-hint: <item-id | item-id/sub-item-id>
+argument-hint: <item-id | item-id/sub-item-name>
 disable-model-invocation: true
 ---
 
