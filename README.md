@@ -17,6 +17,7 @@ cow-dev/
         │   └── plugin.json       # plugin manifest (no "version" → tracks latest commit)
         ├── references/
         │   ├── backlog-process.md  # backlog rules shared by the skills
+        │   ├── gates.md            # how gates are presented
         │   └── specs-format.md     # specs/ tree format
         ├── skills/
         │   ├── init/SKILL.md       # /cow-dev:init

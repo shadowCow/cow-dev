@@ -45,10 +45,7 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 Run only the reviewers named in the current phase, in parallel. Give them the work, not your conclusions. Incorporate findings before presenting the gate.
 
 ## Gates
-End your response with the choices as plain text (not AskUserQuestion), then wait for the user's reply; it may add details. Before the choices, summarize:
-- what was done,
-- what changed due to review,
-- any significant finding you declined or judged insignificant, and why.
+Present per `${CLAUDE_PLUGIN_ROOT}/references/gates.md`.
 
 | Choice  | Action |
 |---------|--------|
