@@ -25,7 +25,7 @@ Only add what's missing. Never move, rename, or restructure existing files. If e
    - `backlog/`: pending and in-progress work.
    - `docs/`: developer docs, including how to build, lint, and test.
 
-   Refine backlog items with `/cow-dev:refine`; implement them with `/cow-dev:dev`. When writing tests, use the `cow-dev:test-guidelines` skill.
+   Refine backlog items with `/cow-dev:refine`; implement them with `/cow-dev:dev`. When writing production code, use the `cow-dev:architecture` skill; when writing tests, the `cow-dev:test-guidelines` skill.
    ```
 
 6. Review the root spec with `cow-dev:spec-reviewer` (give it the work, not your conclusions). Incorporate findings.

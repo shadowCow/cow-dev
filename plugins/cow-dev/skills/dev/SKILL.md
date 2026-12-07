@@ -28,9 +28,9 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 2. Review with `cow-dev:spec-reviewer`, then **gate: approve | revise | redo | discuss**.
 
 ### 3. Code
-1. Edit code. Write tests per `${CLAUDE_PLUGIN_ROOT}/skills/test-guidelines/SKILL.md`.
+1. Edit code per `${CLAUDE_PLUGIN_ROOT}/skills/architecture/SKILL.md`. Write tests per `${CLAUDE_PLUGIN_ROOT}/skills/test-guidelines/SKILL.md`.
 2. Verify using the build/lint/test commands in `docs/`: no warnings, tests pass.
-3. Review with `cow-dev:spec-conformance-reviewer`, `cow-dev:test-reviewer`, and a general-purpose reviewer (correctness, conventions in `docs/`), then **gate: approve | revise | redo | discuss**.
+3. Review with `cow-dev:spec-conformance-reviewer`, `cow-dev:test-reviewer`, `cow-dev:architecture-reviewer`, and a general-purpose reviewer (correctness, conventions in `docs/`), then **gate: approve | revise | redo | discuss**.
 4. If behavior must change mid-phase: stop, tell the user, and on agreement run phase 2 while keeping uncommitted code changes, then resume phase 3. Mention any resulting plan change at the next gate.
 
 ### 4. Docs

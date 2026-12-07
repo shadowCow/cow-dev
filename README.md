@@ -20,11 +20,13 @@ cow-dev/
         │   ├── gates.md            # how gates are presented
         │   └── specs-format.md     # specs/ tree format
         ├── skills/
+        │   ├── architecture/SKILL.md     # auto-loaded when writing production code
         │   ├── init/SKILL.md       # /cow-dev:init
         │   ├── refine/SKILL.md     # /cow-dev:refine <item-id>
         │   ├── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-name>
         │   └── test-guidelines/SKILL.md  # auto-loaded when writing tests
         └── agents/                 # read-only reviewers used at gates
+            ├── architecture-reviewer.md
             ├── plan-reviewer.md
             ├── spec-reviewer.md
             ├── spec-conformance-reviewer.md

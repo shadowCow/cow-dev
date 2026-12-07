@@ -40,18 +40,18 @@ test('withdrawing more than the balance is rejected', () => {
 
 - Test **behavior from the client's perspective**: the client is whoever calls the system under test (a user, or another module).
 - Test only the **public API** of the system under test (file, class, module, etc.). Never expose internals for tests.
-- Prefer a wide boundary — a module's or feature's public API — so tests exercise more of the code. A "unit" is a unit of behavior, not of code.
+- Test primarily through **inbound adapters** (the interface real clients call), with real core and fakes for the outbound ports it needs. Test core directly only for complex, pure logic that adapter-level tests would obscure. A "unit" is a unit of behavior, not of code. See the `architecture` skill.
 - Assert on both **signals and state** wherever both exist, on success and failure. E.g. if a UI shows an error notification, also check the relevant state didn't change.
 
 ## Fakes, not mocks
 
 - Tests are fast, in-process, and deterministic: no reliance on timing or nondeterminism.
-- Fake only **out-of-process or nondeterministic** dependencies: filesystem, network, database, clock, randomness, environment. Production code takes these through an injectable strategy; tests inject a **functional fake** implementation.
+- Fake only **out-of-process or nondeterministic** dependencies: filesystem, network, database, clock, randomness, environment. Core reaches these only through **outbound ports**; tests inject a **functional fake** adapter for each port.
 - Never fake our own code. No mocking libraries/features, no spies on our own code. A fake may record what it received (e.g. an outbox) as queryable state.
-- One shared fake per dependency, used by every test that needs it, and kept faithful: it passes the **same contract tests** as the real implementation.
+- One fake per outbound port, next to its real adapter, used by every test that needs it. Kept faithful: fake and real adapter pass the **same contract tests**.
 
 ## Test scopes
 
 - **Default**: fast, in-process tests. The vast majority.
-- **Contract**: run against real implementations and their fakes. Separate scope, run deliberately, since real systems may not tolerate frequent use.
+- **Contract**: run against real outbound adapters and their fakes. Separate scope, run deliberately, since real systems may not tolerate frequent use.
 - **End-to-end smoke**: a handful, at most.
