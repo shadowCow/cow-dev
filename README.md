@@ -16,7 +16,8 @@ cow-dev/
         ├── .claude-plugin/
         │   └── plugin.json       # plugin manifest (no "version" → tracks latest commit)
         ├── references/
-        │   └── backlog-process.md  # backlog rules shared by the skills
+        │   ├── backlog-process.md  # backlog rules shared by the skills
+        │   └── specs-format.md     # specs/ tree format
         ├── skills/
         │   ├── refine/SKILL.md     # /cow-dev:refine <item-id>
         │   └── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-name>

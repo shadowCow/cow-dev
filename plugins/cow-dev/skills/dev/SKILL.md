@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Item: $ARGUMENTS
 
-Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md`. Run the phases in order. Never pass a gate without the user's explicit choice.
+Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md` and the specs format in `${CLAUDE_PLUGIN_ROOT}/references/specs-format.md`. Run the phases in order. Never pass a gate without the user's explicit choice.
 
 ## Phases
 
@@ -42,8 +42,8 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 ## Reviews (before every gate)
 Spawn general-purpose subagents, each with one focus. Give them the work, not your conclusions.
 - Plan: gaps, risks, simpler alternatives, sizing.
-- Specs: clear, testable, consistent with the plan and existing specs.
-- Code: (a) correctness; (b) matches specs and the conventions in `docs/`.
+- Specs: clear, testable, consistent with the plan, existing specs, and ancestor decisions and constraints; follows the specs format.
+- Code: (a) correctness; (b) code and tests are in line with the relevant specs (incl. ancestor decisions and constraints) and the conventions in `docs/`.
 - Docs: accurate against the code and specs; nothing stale or missing.
 
 Incorporate findings before presenting the gate.
