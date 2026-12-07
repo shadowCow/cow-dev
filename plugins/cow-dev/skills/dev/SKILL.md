@@ -1,0 +1,68 @@
+---
+name: dev
+description: Gated workflow for implementing a backlog item — plan, specs (if behavior changes), code, docs, cleanup — with user approval at each gate.
+argument-hint: <item-id | item-id/sub-item-id>
+disable-model-invocation: true
+---
+
+# dev
+
+Item: $ARGUMENTS
+
+Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md`. Run the phases in order. Never pass a gate without the user's explicit choice.
+
+## Phases
+
+### 1. Plan
+1. Read the item, plus relevant `specs/`, `docs/`, and code.
+2. Ask clarifying questions until nothing important is ambiguous.
+3. If the item is too big per **Sizing**: say so, and on agreement follow `${CLAUDE_PLUGIN_ROOT}/skills/refine/SKILL.md` for the item, then stop.
+4. Write the plan in chat: files to touch, approach, and whether **behavior changes** (decides if phase 2 runs).
+5. Review, then **gate: approve | revise | discuss**.
+6. On approve: **Start** the item in `backlog/`, commit.
+
+### 2. Specs — only if the plan changes behavior
+1. Edit `specs/` to describe the exact behavior change.
+2. Review, then **gate: approve | revise | redo | discuss**.
+
+### 3. Code
+1. Edit code.
+2. Verify using the build/lint/test commands in `docs/`: no warnings, tests pass.
+3. Review, then **gate: approve | revise | redo | discuss**.
+4. If behavior must change mid-phase: stop, tell the user, and on agreement run phase 2 while keeping uncommitted code changes, then resume phase 3. Mention any resulting plan change at the next gate.
+
+### 4. Docs
+1. Update `docs/` to match the changes. If nothing needs updating, say so at the gate.
+2. Review, then **gate: approve | revise | redo | discuss**.
+
+### 5. Cleanup
+1. **Complete** the item (or sub-item) in `backlog/`.
+2. Commit, then `git push`.
+
+## Reviews (before every gate)
+Spawn general-purpose subagents, each with one focus. Give them the work, not your conclusions.
+- Plan: gaps, risks, simpler alternatives, sizing.
+- Specs: clear, testable, consistent with the plan and existing specs.
+- Code: (a) correctness; (b) matches specs and the conventions in `docs/`.
+- Docs: accurate against the code and specs; nothing stale or missing.
+
+Incorporate findings before presenting the gate.
+
+## Gates
+Present with AskUserQuestion. Before it, summarize:
+- what was done,
+- what changed due to review,
+- any significant finding you declined or judged insignificant, and why.
+
+| Choice  | Action |
+|---------|--------|
+| approve | Commit (phase 1: the backlog start). Next phase. |
+| revise  | Phases 2–4: commit current work first. Apply requested changes, review, re-gate. Phase 1: update plan, re-gate. |
+| redo    | Discard uncommitted changes only. Redo the work, review, re-gate. |
+| discuss | Talk through what the user asks. Change nothing. Re-gate. |
+
+## Git
+- Commit only at gates and in cleanup. Straight to `main`.
+- Messages: short subject with prefix: `backlog: start <id>`, `spec: ...`, `code: ...`, `docs: ...`, `backlog: complete <id>`.
+- Push only after cleanup.
+- No Claude attribution in commits (no `Co-Authored-By: Claude` trailer, no "Generated with Claude Code").

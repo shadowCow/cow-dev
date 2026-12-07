@@ -15,9 +15,22 @@ cow-dev/
     └── cow-dev/
         ├── .claude-plugin/
         │   └── plugin.json       # plugin manifest (no "version" → tracks latest commit)
-        ├── skills/               # skills/<skill-name>/SKILL.md
+        ├── references/
+        │   └── backlog-process.md  # backlog rules shared by the skills
+        ├── skills/
+        │   ├── refine/SKILL.md     # /cow-dev:refine <item-id>
+        │   └── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-id>
         └── agents/               # agents/<agent-name>.md
 ```
+
+## Workflow
+
+Consuming repos use `backlog/`, `docs/` (dev conventions, tooling) and `specs/` (living product behavior).
+
+- **`/cow-dev:refine <item-id>`**: sizes a backlog item and breaks it into children or follow-ups if it's too
+  big. Gate: approve | revise | discuss.
+- **`/cow-dev:dev <item>`**: plan → specs → code → docs → cleanup, with a gate after each phase. If the item
+  turns out to be too big, it runs refine and stops.
 
 ## Installing in a project
 
