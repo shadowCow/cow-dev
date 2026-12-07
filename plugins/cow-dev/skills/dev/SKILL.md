@@ -18,35 +18,29 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 2. Ask clarifying questions until nothing important is ambiguous.
 3. If the item is too big per **Sizing**: say so, and on agreement follow `${CLAUDE_PLUGIN_ROOT}/skills/refine/SKILL.md` for the item, then stop.
 4. Write the plan in chat: files to touch, approach, and whether **behavior changes** (decides if phase 2 runs).
-5. Review, then **gate: approve | revise | discuss**.
+5. Review with `cow-dev:plan-reviewer`, then **gate: approve | revise | discuss**.
 6. On approve: **Start** the item in `backlog/`, commit.
 
 ### 2. Specs — only if the plan changes behavior
 1. Edit `specs/` to describe the exact behavior change.
-2. Review, then **gate: approve | revise | redo | discuss**.
+2. Review with `cow-dev:spec-reviewer`, then **gate: approve | revise | redo | discuss**.
 
 ### 3. Code
 1. Edit code.
 2. Verify using the build/lint/test commands in `docs/`: no warnings, tests pass.
-3. Review, then **gate: approve | revise | redo | discuss**.
+3. Review with `cow-dev:spec-conformance-reviewer` and a general-purpose reviewer (correctness, conventions in `docs/`), then **gate: approve | revise | redo | discuss**.
 4. If behavior must change mid-phase: stop, tell the user, and on agreement run phase 2 while keeping uncommitted code changes, then resume phase 3. Mention any resulting plan change at the next gate.
 
 ### 4. Docs
 1. Update `docs/` to match the changes. If nothing needs updating, say so at the gate.
-2. Review, then **gate: approve | revise | redo | discuss**.
+2. Review with a general-purpose reviewer (accurate against code and specs; nothing stale or missing), then **gate: approve | revise | redo | discuss**.
 
 ### 5. Cleanup
 1. **Complete** the item (or sub-item) in `backlog/`.
 2. Commit, then `git push`.
 
-## Reviews (before every gate)
-Spawn these subagents in parallel. Give them the work, not your conclusions.
-- Plan: `cow-dev:sizing-reviewer`; general-purpose for gaps, risks, simpler alternatives.
-- Specs: `cow-dev:spec-reviewer`.
-- Code: `cow-dev:spec-conformance-reviewer`; general-purpose for correctness and the conventions in `docs/`.
-- Docs: general-purpose for accuracy against the code and specs; nothing stale or missing.
-
-Incorporate findings before presenting the gate.
+## Reviews
+Run only the reviewers named in the current phase, in parallel. Give them the work, not your conclusions. Incorporate findings before presenting the gate.
 
 ## Gates
 Present with AskUserQuestion. Before it, summarize:

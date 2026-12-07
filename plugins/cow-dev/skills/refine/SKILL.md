@@ -19,7 +19,7 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 5. Review (below), then **gate**.
 
 ## Review
-Spawn `cow-dev:sizing-reviewer`. Give it the item and the refinement, not your conclusions.
+Spawn `cow-dev:plan-reviewer`. Give it the item and the refinement, not your conclusions.
 
 Incorporate findings before the gate.
 

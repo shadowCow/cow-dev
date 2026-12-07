@@ -22,7 +22,7 @@ cow-dev/
         │   ├── refine/SKILL.md     # /cow-dev:refine <item-id>
         │   └── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-name>
         └── agents/                 # read-only reviewers used at gates
-            ├── sizing-reviewer.md
+            ├── plan-reviewer.md
             ├── spec-reviewer.md
             └── spec-conformance-reviewer.md
 ```
