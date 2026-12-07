@@ -22,11 +22,13 @@ cow-dev/
         ├── skills/
         │   ├── init/SKILL.md       # /cow-dev:init
         │   ├── refine/SKILL.md     # /cow-dev:refine <item-id>
-        │   └── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-name>
+        │   ├── dev/SKILL.md        # /cow-dev:dev <item-id | item-id/sub-item-name>
+        │   └── test-guidelines/SKILL.md  # auto-loaded when writing tests
         └── agents/                 # read-only reviewers used at gates
             ├── plan-reviewer.md
             ├── spec-reviewer.md
-            └── spec-conformance-reviewer.md
+            ├── spec-conformance-reviewer.md
+            └── test-reviewer.md
 ```
 
 ## Workflow
