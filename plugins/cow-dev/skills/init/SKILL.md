@@ -32,7 +32,7 @@ Only add what's missing. Never move, rename, or restructure existing files. If e
 7. **Gate**.
 
 ## Gate
-Present with AskUserQuestion. Before it, summarize: what was created, what changed due to review, any significant finding you declined and why.
+End your response with the choices as plain text (not AskUserQuestion), then wait for the user's reply; it may add details. Before the choices, summarize: what was created, what changed due to review, any significant finding you declined and why.
 
 | Choice  | Action |
 |---------|--------|

@@ -26,7 +26,7 @@ Spawn `cow-dev:plan-reviewer`. Give it the item and the refinement, not your con
 Incorporate findings before the gate.
 
 ## Gate
-Present with AskUserQuestion. Before it, summarize: the refinement, what changed due to review, any significant finding you declined and why.
+End your response with the choices as plain text (not AskUserQuestion), then wait for the user's reply; it may add details. Before the choices, summarize: the refinement, what changed due to review, any significant finding you declined and why.
 
 | Choice  | Action |
 |---------|--------|
