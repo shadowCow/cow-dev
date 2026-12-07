@@ -1,0 +1,16 @@
+{
+  "name": "cow-dev",
+  "owner": {
+    "name": "shadowCow"
+  },
+  "metadata": {
+    "description": "Personal marketplace for shadowCow's general-purpose dev workflow plugin."
+  },
+  "plugins": [
+    {
+      "name": "cow-dev",
+      "source": "./plugins/cow-dev",
+      "description": "General-purpose dev workflow, skills, and agents."
+    }
+  ]
+}

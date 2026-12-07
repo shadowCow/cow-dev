@@ -1,0 +1,9 @@
+{
+  "name": "cow-dev",
+  "description": "General-purpose dev workflow, skills, and agents.",
+  "author": {
+    "name": "shadowCow"
+  },
+  "repository": "https://github.com/shadowCow/cow-dev",
+  "license": "MIT"
+}
