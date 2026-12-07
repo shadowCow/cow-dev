@@ -40,11 +40,11 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 2. Commit, then `git push`.
 
 ## Reviews (before every gate)
-Spawn general-purpose subagents, each with one focus. Give them the work, not your conclusions.
-- Plan: gaps, risks, simpler alternatives, sizing.
-- Specs: clear, testable, consistent with the plan, existing specs, and ancestor decisions and constraints; follows the specs format.
-- Code: (a) correctness; (b) code and tests are in line with the relevant specs (incl. ancestor decisions and constraints) and the conventions in `docs/`.
-- Docs: accurate against the code and specs; nothing stale or missing.
+Spawn these subagents in parallel. Give them the work, not your conclusions.
+- Plan: `cow-dev:sizing-reviewer`; general-purpose for gaps, risks, simpler alternatives.
+- Specs: `cow-dev:spec-reviewer`.
+- Code: `cow-dev:spec-conformance-reviewer`; general-purpose for correctness and the conventions in `docs/`.
+- Docs: general-purpose for accuracy against the code and specs; nothing stale or missing.
 
 Incorporate findings before presenting the gate.
 

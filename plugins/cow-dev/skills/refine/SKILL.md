@@ -19,7 +19,7 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 5. Review (below), then **gate**.
 
 ## Review
-Spawn a general-purpose subagent. Give it the backlog files, not your conclusions. Focus: each piece is small per **Sizing**; gaps, overlaps, ordering; children vs. follow-ups chosen sensibly.
+Spawn `cow-dev:sizing-reviewer`. Give it the item and the refinement, not your conclusions.
 
 Incorporate findings before the gate.
 
