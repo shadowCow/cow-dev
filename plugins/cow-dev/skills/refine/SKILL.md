@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Item: $ARGUMENTS
 
-Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md`. Never pass the gate without the user's explicit choice.
+Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md` and the writing style in `${CLAUDE_PLUGIN_ROOT}/references/writing-style.md`. Never pass the gate without the user's explicit choice.
 
 **Setup check** first: if `backlog/backlog.md`, `specs/spec.md`, or `docs/` is missing, stop and suggest `/cow-dev:init`.
 
@@ -21,7 +21,7 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 5. Review (below), then **gate**.
 
 ## Review
-Spawn `cow-dev:plan-reviewer`. Give it the item and the refinement, not your conclusions.
+Spawn `cow-dev:plan-reviewer`. Give it the item and the refinement, not your conclusions. It also checks the refinement's wording against the writing style.
 
 Incorporate findings before the gate.
 

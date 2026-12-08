@@ -14,6 +14,7 @@ Check:
 - **Gaps**: missing steps, files, edge cases, or spec changes; overlaps and ordering between pieces.
 - **Risks**: what could go wrong or break; unclear assumptions.
 - **Simpler alternatives**: a smaller or more direct way to get the same result.
+- **Concision** (backlog refinements only; per `${CLAUDE_PLUGIN_ROOT}/references/writing-style.md`): entries are one line; item files use the **Item files** sections, all bullets; no filler or restated content.
 
 Do not edit anything.
 

@@ -18,7 +18,8 @@ cow-dev/
         ├── references/
         │   ├── backlog-process.md  # backlog rules shared by the skills
         │   ├── gates.md            # how gates are presented
-        │   └── specs-format.md     # specs/ tree format
+        │   ├── specs-format.md     # specs/ tree format
+        │   └── writing-style.md    # terse, bulleted writing for backlog/specs/docs
         ├── skills/
         │   ├── architecture/SKILL.md     # auto-loaded when writing production code
         │   ├── init/SKILL.md       # /cow-dev:init

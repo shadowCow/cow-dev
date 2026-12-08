@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # init
 
-Follow `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md` and `${CLAUDE_PLUGIN_ROOT}/references/specs-format.md`. Never pass the gate without the user's explicit choice.
+Follow `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md`, `${CLAUDE_PLUGIN_ROOT}/references/specs-format.md`, and `${CLAUDE_PLUGIN_ROOT}/references/writing-style.md` (for everything you write, including `docs/`). Never pass the gate without the user's explicit choice.
 
 Only add what's missing. Never move, rename, or restructure existing files. If everything is already set up, say so and stop.
 

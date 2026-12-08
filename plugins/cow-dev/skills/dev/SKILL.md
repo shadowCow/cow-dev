@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Item: $ARGUMENTS
 
-Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md` and the specs format in `${CLAUDE_PLUGIN_ROOT}/references/specs-format.md`. Run the phases in order. Never pass a gate without the user's explicit choice.
+Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md`, the specs format in `${CLAUDE_PLUGIN_ROOT}/references/specs-format.md`, and the writing style in `${CLAUDE_PLUGIN_ROOT}/references/writing-style.md` (for backlog, specs, docs, and the plan). Run the phases in order. Never pass a gate without the user's explicit choice.
 
 **Setup check** first: if `backlog/backlog.md`, `specs/spec.md`, or `docs/` is missing, stop and suggest `/cow-dev:init`.
 
@@ -19,7 +19,10 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 1. Read the item, plus relevant `specs/`, `docs/`, and code.
 2. Ask clarifying questions until nothing important is ambiguous.
 3. If the item is too big per **Sizing**: say so, and on agreement follow `${CLAUDE_PLUGIN_ROOT}/skills/refine/SKILL.md` for the item, then stop.
-4. Write the plan in chat: files to touch, approach, and whether **behavior changes** (decides if phase 2 runs). If `specs/objects.md` exists, say whether the object map changes; any change to it counts as a behavior change.
+4. Write the plan in chat, all bullets:
+   - **Files**: path — what changes, one line each.
+   - **Approach**: key steps and choices.
+   - **Behavior change**: yes/no, one line why (decides if phase 2 runs). If `specs/objects.md` exists, say whether the object map changes; any change to it counts as a behavior change.
 5. Review with `cow-dev:plan-reviewer`, then **gate: approve | revise | discuss**.
 6. On approve: **Start** the item in `backlog/`, commit.
 
@@ -35,7 +38,7 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 
 ### 4. Docs
 1. Update `docs/` to match the changes. If nothing needs updating, say so at the gate.
-2. Review with a general-purpose reviewer (accurate against code and specs; nothing stale or missing), then **gate: approve | revise | redo | discuss**.
+2. Review with a general-purpose reviewer (accurate against code and specs; nothing stale or missing; concise per the writing style), then **gate: approve | revise | redo | discuss**.
 
 ### 5. Cleanup
 1. **Complete** the item (or sub-item) in `backlog/`.

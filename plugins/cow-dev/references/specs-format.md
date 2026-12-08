@@ -40,6 +40,7 @@ Decisions and constraints at a node apply to every node below it. Lower levels m
 
 - **Behaviors appear only in leaves** (strict). A one-off rule that fits no existing leaf gets its own small leaf.
 - Omit empty sections.
+- Write per `${CLAUDE_PLUGIN_ROOT}/references/writing-style.md`. Purpose is one line; each entry is one bullet (Why / Trade-off as sub-bullets).
 
 | Entry | Id | Form |
 |-------|----|------|

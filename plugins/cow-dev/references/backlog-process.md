@@ -27,12 +27,38 @@ extra context or a breakdown for a single item. Process: managed by the
 
 - Every item id is `NNNN-short-name`: a 4-digit, zero-padded number plus a short kebab-case name, e.g. `0042-stable-user-ids`. The number alone (`#0042`) also identifies the item.
 - Numbers come from the `Next id` counter in `backlog.md`, starting at `0001`. They are **never reused** for the life of the project, even after an item is deleted.
-- A `backlog.md` entry is the id plus one or two sentences. More context goes in `items/<item-id>.md`, linked from the entry:
+- A `backlog.md` entry is the id plus one line. More context goes in `items/<item-id>.md`, linked from the entry:
 
   ```md
   1. **`0042-stable-user-ids`** — Derive user ids from normalized usernames so history survives a restart.
      [details](items/0042-stable-user-ids.md)
   ```
+
+- Write entries and item files per `${CLAUDE_PLUGIN_ROOT}/references/writing-style.md`.
+
+## Item files
+
+`items/<item-id>.md` has these sections, in order, all bullets. Omit empty sections.
+
+- **Context**: the problem, goal, and relevant facts not in the entry.
+- **Notes**: decisions, constraints, open questions, links.
+- **Breakdown**: see **Breakdowns**.
+
+```md
+# 0042-stable-user-ids
+
+## Context
+- User ids are random per session; a server restart orphans history.
+- Usernames are unique, case-insensitive.
+
+## Notes
+- Normalize: lowercase + NFC. Decided with user 2026-11-02.
+- Open: migrate existing history, or drop it?
+
+## Breakdown
+- [ ] `normalize-usernames` — one normalization fn, used at sign-up and sign-in
+- [ ] `derive-ids` — id = hash of normalized username
+```
 
 ## `backlog.md`
 
