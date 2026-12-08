@@ -84,6 +84,15 @@ An item (or sub-item) is **small** — a good size for one unit of dev work — 
 
 Anything bigger should be refined into smaller pieces.
 
+## Slicing
+
+Working software over complete software.
+
+- Split by working slice, not by layer: each piece leaves the product working and deployable.
+- First piece: the thinnest version that works end to end.
+- Polish, edge cases, nice-to-haves: later sub-items or follow-ups.
+- Order a breakdown so something works as early as possible.
+
 ## Lifecycle
 
 - **Add**: take the `Next id` number and increment the counter. Insert the entry at its priority position in **Backlog**. Add `items/<item-id>.md` only if needed.

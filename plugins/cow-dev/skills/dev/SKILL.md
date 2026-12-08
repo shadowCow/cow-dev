@@ -22,9 +22,10 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 4. Write the plan in chat, all bullets:
    - **Files**: path — what changes, one line each.
    - **Approach**: key steps and choices.
+   - **Deferred**: non-essential scope found while planning, proposed as follow-ups per **Slicing** rather than added to this item. Omit if none.
    - **Behavior change**: yes/no, one line why (decides if phase 2 runs). If `specs/objects.md` exists, say whether the object map changes; any change to it counts as a behavior change.
 5. Review with `cow-dev:plan-reviewer`, then **gate: approve | revise | discuss**.
-6. On approve: **Start** the item in `backlog/`, commit.
+6. On approve: **Start** the item in `backlog/`, **Add** any approved **Deferred** follow-ups, commit.
 
 ### 2. Specs — only if the plan changes behavior
 1. Edit `specs/` to describe the exact behavior change. If `specs/objects.md` exists, update it first, then the leaves, keeping them consistent.
