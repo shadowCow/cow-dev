@@ -19,12 +19,12 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 1. Read the item, plus relevant `specs/`, `docs/`, and code.
 2. Ask clarifying questions until nothing important is ambiguous.
 3. If the item is too big per **Sizing**: say so, and on agreement follow `${CLAUDE_PLUGIN_ROOT}/skills/refine/SKILL.md` for the item, then stop.
-4. Write the plan in chat: files to touch, approach, and whether **behavior changes** (decides if phase 2 runs).
+4. Write the plan in chat: files to touch, approach, and whether **behavior changes** (decides if phase 2 runs). If `specs/objects.md` exists, say whether the object map changes; any change to it counts as a behavior change.
 5. Review with `cow-dev:plan-reviewer`, then **gate: approve | revise | discuss**.
 6. On approve: **Start** the item in `backlog/`, commit.
 
 ### 2. Specs — only if the plan changes behavior
-1. Edit `specs/` to describe the exact behavior change.
+1. Edit `specs/` to describe the exact behavior change. If `specs/objects.md` exists, update it first, then the leaves, keeping them consistent.
 2. Review with `cow-dev:spec-reviewer`, then **gate: approve | revise | redo | discuss**.
 
 ### 3. Code

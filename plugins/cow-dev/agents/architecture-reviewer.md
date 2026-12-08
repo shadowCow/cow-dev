@@ -14,6 +14,7 @@ Check:
 - **Core purity**: no I/O, clock, randomness, or environment access outside outbound ports.
 - **Ports**: expressed in core's domain terms, no technology types.
 - **Fakes**: every new outbound port has a functional fake next to its real adapter.
+- **Vocabulary** (only if `specs/objects.md` exists; minor findings only): core's domain names match the object map's names. Core types needn't map 1:1 to objects.
 
 Do not edit anything.
 

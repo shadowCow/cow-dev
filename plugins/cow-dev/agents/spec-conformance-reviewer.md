@@ -11,6 +11,7 @@ You are given the change (diff or file list) and the plan it implements. Identif
 Check:
 - **Behaviors**: the code delivers every relevant leaf behavior, and introduces no user-observable behavior the specs don't describe.
 - **Decisions and constraints**: the change fits every ancestor decision and constraint (e.g. an authoritative-server decision means no hidden state reaches the client; performance constraints are plausibly met).
+- **Object map** (only if `specs/objects.md` exists): for objects the change touches, the UI/API exposes the mapped attributes and CTAs (respecting who and conditions) and nothing more.
 - **Tests**: tests exercise the behaviors the change touches, including failure paths. (How well they're written is `test-reviewer`'s job.)
 
 Do not edit anything.

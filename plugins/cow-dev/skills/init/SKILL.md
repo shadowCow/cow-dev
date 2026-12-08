@@ -11,9 +11,10 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.md` and `${CLAUDE_PLUGI
 Only add what's missing. Never move, rename, or restructure existing files. If everything is already set up, say so and stop.
 
 ## Steps
-1. Check what exists: `backlog/`, `specs/spec.md`, `docs/` build/lint/test instructions, the cow-dev section in `CLAUDE.md`. Report what's missing.
+1. Check what exists: `backlog/`, `specs/spec.md`, `specs/objects.md` (optional), `docs/` build/lint/test instructions, the cow-dev section in `CLAUDE.md`. Report what's missing.
 2. **Backlog**: create `backlog/README.md` and `backlog/backlog.md` per the backlog process.
 3. **Root spec**: read the README and code, then interview the user (AskUserQuestion, propose answers where you can) for purpose, goals, top-level decisions (with Why and Trade-off), and constraints. Write `specs/spec.md`. Don't create child specs.
+   - **Object map**: if `specs/objects.md` doesn't exist, ask whether to adopt one (see **Object map** in the specs format); recommend it for products with user-facing domain objects, not for libraries or small tools. If yes, in the same interview, draft `specs/objects.md` from the README and code and link it from the root spec. A repo already set up can adopt it by re-running init.
 4. **Docs**: find build/lint/test commands (README, build files, CI config). If `docs/` doesn't already document them, propose `docs/README.md` with them; confirm commands with the user rather than guessing.
 5. **CLAUDE.md**: append (create the file if needed):
 
@@ -28,7 +29,7 @@ Only add what's missing. Never move, rename, or restructure existing files. If e
    Refine backlog items with `/cow-dev:refine`; implement them with `/cow-dev:dev`. When writing production code, use the `cow-dev:architecture` skill; when writing tests, the `cow-dev:test-guidelines` skill.
    ```
 
-6. Review the root spec with `cow-dev:spec-reviewer` (give it the work, not your conclusions). Incorporate findings.
+6. Review the root spec (and `specs/objects.md`, if drafted) with `cow-dev:spec-reviewer` (give it the work, not your conclusions). Incorporate findings.
 7. **Gate**.
 
 ## Gate

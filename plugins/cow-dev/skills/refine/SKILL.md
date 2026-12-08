@@ -16,7 +16,7 @@ Follow the backlog process in `${CLAUDE_PLUGIN_ROOT}/references/backlog-process.
 ## Steps
 1. Read the item (its `backlog/backlog.md` entry and `backlog/items/<item-id>.md`), plus relevant `specs/`, `docs/`, and code.
 2. Ask clarifying questions until nothing important is ambiguous.
-3. Gauge effort against **Sizing**. Small: add any missing detail only. Too big: propose children and/or follow-ups, each small.
+3. Gauge effort against **Sizing**. Small: add any missing detail only. Too big: propose children and/or follow-ups, each small. If `specs/objects.md` exists, use it as a guide: a new object is often its own piece, and an object's CTAs are natural split points.
 4. Write the refinement into `backlog/`.
 5. Review (below), then **gate**.
 

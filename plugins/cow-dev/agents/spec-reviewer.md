@@ -14,6 +14,7 @@ Check:
 - **Inheritance**: changes fit all ancestor decisions and constraints; no repeated inherited entries.
 - **Quality**: behaviors are clear, testable, in user terms; no contradictions with existing specs.
 - **Fit**: changes match the plan — nothing missing, nothing extra.
+- **Object map** (only if `specs/objects.md` exists; read it): format follows the spec exactly; attributes are user-visible, not a data model; relationships point to mapped objects; nouns in changed behaviors are mapped objects; every CTA is covered by a leaf behavior, and every action a behavior describes on an object is one of its CTAs. Check the whole tree for CTAs or objects the change leaves orphaned.
 
 Do not edit anything.
 

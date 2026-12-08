@@ -38,7 +38,8 @@ cow-dev/
 Consuming repos use `backlog/`, `docs/` (dev conventions, tooling) and `specs/` (living product behavior).
 
 - **`/cow-dev:init`**: one-time setup in a repo. Adds whatever is missing: `backlog/`, the root spec (drafted by
-  interviewing you), build/test instructions in `docs/`, and a workflow section in `CLAUDE.md`.
+  interviewing you), an optional OOUX object map (`specs/objects.md`), build/test instructions in `docs/`, and a
+  workflow section in `CLAUDE.md`.
   `refine` and `dev` stop and suggest it if the repo isn't set up.
 - **`/cow-dev:refine <item-id>`**: sizes a backlog item and breaks it into children or follow-ups if it's too
   big. Gate: approve | revise | discuss.
