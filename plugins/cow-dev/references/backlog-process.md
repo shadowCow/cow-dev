@@ -30,7 +30,7 @@ extra context or a breakdown for a single item. Process: managed by the
 - A `backlog.md` entry is the id plus one line. More context goes in `items/<item-id>.md`, linked from the entry:
 
   ```md
-  1. **`0042-stable-user-ids`** — Derive user ids from normalized usernames so history survives a restart.
+  1. `0042-stable-user-ids` — Derive user ids from normalized usernames so history survives a restart.
      [details](items/0042-stable-user-ids.md)
   ```
 
