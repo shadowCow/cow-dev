@@ -10,7 +10,7 @@ You are given the change (diff or file list). Review new and modified code, read
 
 Check:
 - **Dependencies**: every import follows the dependency rules; adapters never depend on each other; inbound adapters use core's application API, not its internals.
-- **Placement**: business logic lives in core, not adapters; main only wires.
+- **Placement**: adapters are thin translation layers — business logic, decisions, and orchestration live in core, not adapters; main only wires.
 - **Core purity**: no I/O, clock, randomness, or environment access outside outbound ports.
 - **Ports**: expressed in core's domain terms, no technology types.
 - **Fakes**: every new outbound port has a functional fake next to its real adapter.

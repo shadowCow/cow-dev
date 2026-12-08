@@ -12,8 +12,16 @@ Apply to new or modified code; don't restructure existing code unprompted. The r
 - **main**: slim entry point. Reads config (env, args, config files), builds adapters, wires them up, starts. Nothing else.
 - **core**: application logic. Exposes a defined **application API** (use cases / services) for inbound adapters; everything else in core is internal.
 - **outbound ports**: interfaces core needs to call. Defined in core, in core's domain terms — no technology types (SQL rows, HTTP responses, file handles).
-- **inbound adapters**: what external clients (users or other programs) call to drive the application: HTTP, CLI, UI, message consumers. They translate to core's application API.
+- **inbound adapters**: what external clients (users or other programs) call to drive the application: HTTP, CLI, UI, message consumers. They translate requests into calls on core's application API and results back out.
 - **outbound adapters**: implement outbound ports against external systems: filesystem, database, network, clock, randomness, environment.
+
+## Thin adapters
+
+Adapters are thin translation layers: convert between the external representation (HTTP request, CLI args, SQL rows, API payloads) and core's terms, then call through. Keep logic in them to the minimum the translation needs.
+
+Anything interesting goes in core: business rules, validation beyond parsing, decisions and branching on domain state, orchestration of multiple calls or ports, retries/fallback policy, sequencing, and aggregation. If an adapter calls more than one core operation or port to fulfil one request, or makes a decision a test of the application would care about, that logic belongs in core.
+
+Test: could you swap this adapter for another technology (HTTP → CLI, Postgres → files) without re-implementing any behavior? If not, move the behavior into core.
 
 ## Dependency rules
 
