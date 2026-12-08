@@ -101,22 +101,32 @@ An OOUX object map: the nouns users see and work with, across all capabilities. 
 
 ### Format
 
-One `##` heading per object, then a one-line description and three fixed-label lines, in this order:
+One `##` heading per object, then a one-line description and three fixed-label bullets, in this order, each with one sub-bullet per item:
 
 ```md
 # Objects
 
 ## Game
 A match between two players.
-- Attributes: status (waiting | in progress | finished), current turn, started at
-- Relationships: has 2 Players; has 1 Board; has many Moves
-- CTAs: create (Player), join (Player, while waiting), resign (Player in game), view (Players in game)
+- Attributes:
+  - status (waiting | in progress | finished)
+  - current turn
+  - started at
+- Relationships:
+  - has 2 Players
+  - has 1 Board
+  - has many Moves
+- CTAs:
+  - create (Player)
+  - join (Player, while waiting)
+  - resign (Player in game)
+  - view (Players in game)
 ```
 
-- **Attributes**: comma-separated. Only what users see or act on; this is not a data model (that goes in `docs/` or code). Allowed values in parentheses where it helps.
-- **Relationships**: semicolon-separated, each `<verb> <cardinality> <Object>`, where cardinality is `1`, `N` (a number), `0..1`, or `many`, and `<Object>` is another object in the map.
-- **CTAs**: comma-separated, each `<verb> (<who>[, <condition>])`. One line each; the detailed behavior lives in leaf behaviors.
-- Omit a line that would be empty. Keep the labels and order exact so the file stays machine-readable.
+- **Attributes**: only what users see or act on; this is not a data model (that goes in `docs/` or code). Allowed values in parentheses where it helps.
+- **Relationships**: each `<verb> <cardinality> <Object>`, where cardinality is `1`, `N` (a number), `0..1`, or `many`, and `<Object>` is another object in the map.
+- **CTAs**: each `<verb> (<who>[, <condition>])`. The detailed behavior lives in leaf behaviors.
+- Omit a label that would have no items. Keep the labels and order exact so the file stays machine-readable.
 - Refer to an object by name: `specs/objects#Game`. Names are the product's shared vocabulary; renaming one is a decision to review like any other.
 
 ### Consistency with the tree
