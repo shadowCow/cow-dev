@@ -51,7 +51,7 @@ Consuming repos use `backlog/`, `docs/` (dev conventions, tooling) and `specs/` 
   turns out to be too big, it runs refine and stops.
   - Plans in the main checkout. On approval it claims the item (commits and pushes the start on `main`), then works
     in its own worktree and local branch under `.claude/worktrees/`.
-  - Rebases onto `main` after each gate. At cleanup: rebase, re-test, fast-forward `main`, push, remove the worktree.
+  - Commits stay local on the branch until cleanup: rebase, re-test, fast-forward `main`, push, remove the worktree.
   - Conflicts stop at a gate with a proposed resolution.
   - So two sessions can run dev at once without seeing each other's uncommitted work.
 - **`/cow-dev:parallel`**: suggests the top 3 pairs of backlog items to work on at once: no dependency between them,

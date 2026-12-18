@@ -57,7 +57,7 @@ Present per `${CLAUDE_PLUGIN_ROOT}/references/gates.md`.
 
 | Choice  | Action |
 |---------|--------|
-| approve | Phase 1: claim, create the worktree. Phases 2–4: commit, **Sync**. Next phase. |
+| approve | Phase 1: claim, create the worktree. Phases 2–4: commit. Next phase. |
 | revise  | Phases 2–4: commit current work first. Apply requested changes, review, re-gate. Phase 1: update plan, re-gate. |
 | redo    | Discard uncommitted changes in this item's worktree only. Redo the work, review, re-gate. |
 | discuss | Talk through what the user asks. Change nothing. Re-gate. |

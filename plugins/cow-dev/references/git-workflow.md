@@ -29,7 +29,7 @@ parallel or not.
 3. dev only: install dependencies with the command in `docs/`, run inside the worktree. No command documented: skip, and say so.
 
 ### Sync
-Runs in dev after each approved gate in phases 2–4, and in both skills at landing. Entirely in the worktree.
+Runs only as the first step of **Land**, in both skills; never between gates. Entirely in the worktree. Branch work stays local until then.
 1. `git fetch origin`.
 2. `git rebase origin/main`.
 3. On conflict: `git rebase --abort`, then see **Conflicts**.
@@ -51,7 +51,7 @@ Runs in dev after each approved gate in phases 2–4, and in both skills at land
 - Stop. Report the conflicting files and a proposed resolution for each, then **gate: approve | revise | discuss**.
 - `Next id` conflict (another session added items): propose renumbering this branch's new items from the current counter,
   including every reference to them.
-- On approve: rebase again and apply the resolution. dev: re-run build, lint, test. Continue to the next gate, or with landing.
+- On approve: rebase again and apply the resolution, then continue with **Land** (dev re-runs build, lint, test there).
 - Never resolve a conflict without approval.
 
 ## Rules
