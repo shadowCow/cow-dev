@@ -12,8 +12,7 @@ parallel or not.
   - refine: `refine-<item-id>`.
 - Branches stay local; never push them. Only `main` is pushed.
 - History stays linear; every branch commit lands on `main` as-is. Never squash, never create merge commits.
-  - Only one rebase is allowed: `git rebase main`, run in the worktree, replaying the branch onto local `main`.
-    It runs only in **Sync**.
+  - Only one rebase is allowed: `git rebase origin/main`, run in the worktree. It runs only in **Sync**.
   - `main` only moves by `git pull --ff-only` or `git merge --ff-only <branch>`. Never rebase `main`.
 
 ## Steps
@@ -30,10 +29,11 @@ parallel or not.
 3. dev only: install dependencies with the command in `docs/`, run inside the worktree. No command documented: skip, and say so.
 
 ### Sync
-Runs in dev after each approved gate in phases 2–4, and in both skills at landing.
-1. `git -C <main-checkout> pull --ff-only`.
-2. In the worktree: `git rebase main`.
+Runs in dev after each approved gate in phases 2–4, and in both skills at landing. Entirely in the worktree.
+1. `git fetch origin`.
+2. `git rebase origin/main`.
 3. On conflict: `git rebase --abort`, then see **Conflicts**.
+- Never touch the main checkout here: no `git -C <main-checkout>`, no `cd` to it. Local `main` catches up at **Land**.
 
 ### Land
 1. **Sync**.
@@ -55,6 +55,8 @@ Runs in dev after each approved gate in phases 2–4, and in both skills at land
 - Never resolve a conflict without approval.
 
 ## Rules
+- Inside a worktree, git runs only on that worktree. Never `git -C <other-path>` or `cd` out; the harness refuses it.
+  Work that needs the main checkout (claim, land, worktree removal) happens only after `ExitWorktree` or before entering.
 - In the main checkout, only the **Claim** and **Land** steps commit, reset, or move `main`.
 - Main checkout dirty at any step: stop and tell the user; never stash, reset, or discard there.
 - Never commit, reset, or discard in another session's worktree.
