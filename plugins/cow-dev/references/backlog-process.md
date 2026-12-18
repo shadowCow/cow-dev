@@ -95,13 +95,15 @@ Working software over complete software.
 
 ## Lifecycle
 
-- **Add**: take the `Next id` number and increment the counter. Insert the entry at its priority position in **Backlog**. Add `items/<item-id>.md` only if needed.
+- **Add**: take the `Next id` number and increment the counter. Take ids as late as possible from an up-to-date `main` (dev: at cleanup, after rebasing); a collision is a sync conflict, resolved by renumbering (git workflow). Insert the entry at its priority position in **Backlog**. Add `items/<item-id>.md` only if needed.
 - **Refine**: break an item down by either or both:
   - **children**: a `## Breakdown` section in the item's file (create the file if needed);
   - **follow-ups**: independent new top-level items with their own entries/files.
 
   The original item is kept. Refining does **not** start an item.
 - **Start**: move the entry from **Backlog** to **In progress**. Starting a sub-item marks it `[~]` and moves the parent to **In progress** if it isn't there.
+  - Start is the claim: dev commits and pushes it on `main` at once, so other sessions see it.
+  - Don't start an item already **In progress**.
 - **Complete**:
   - a sub-item: mark it `[x]`;
   - an item (all sub-items `[x]`, or no breakdown): delete its entry from `backlog.md` and its `items/<item-id>.md`.

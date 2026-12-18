@@ -1,0 +1,66 @@
+# Git Workflow
+
+How `/cow-dev:dev` and `/cow-dev:refine` use git so several sessions can work in one repo at once. Every run follows it,
+parallel or not.
+
+## Model
+
+- **Main checkout**: the repo's root dir, always on `main`, always clean. Used only to read, plan, claim items, and land work.
+- **Worktree**: one per dev or refine run, at `.claude/worktrees/<branch>`, on a local branch `<branch>`. All edits happen here.
+- **Branch name**:
+  - dev: `<item-id>`, or `<item-id>--<sub-item-name>` for a sub-item.
+  - refine: `refine-<item-id>`.
+- Branches stay local; never push them. Only `main` is pushed.
+- History stays linear; every branch commit lands on `main` as-is. Never squash, never create merge commits.
+  - Only one rebase is allowed: `git rebase main`, run in the worktree, replaying the branch onto local `main`.
+    It runs only in **Sync**.
+  - `main` only moves by `git pull --ff-only` or `git merge --ff-only <branch>`. Never rebase `main`.
+
+## Steps
+
+### Claim (dev only, on plan approval, in the main checkout)
+1. `git pull --ff-only`.
+2. If the item is now **In progress**, another session claimed it: stop and tell the user.
+3. **Start** the item in `backlog/`. Commit `backlog: start <id>`, then `git push`.
+4. Push rejected: `git reset --hard HEAD~1` to discard the unpushed start commit, repeat from step 1.
+
+### Create the worktree
+1. `git worktree add .claude/worktrees/<branch> -b <branch> main`.
+2. Enter it with the `EnterWorktree` tool, passing `path` (not `name`).
+3. dev only: install dependencies with the command in `docs/`, run inside the worktree. No command documented: skip, and say so.
+
+### Sync
+Runs in dev after each approved gate in phases 2–4, and in both skills at landing.
+1. `git -C <main-checkout> pull --ff-only`.
+2. In the worktree: `git rebase main`.
+3. On conflict: `git rebase --abort`, then see **Conflicts**.
+
+### Land
+1. **Sync**.
+2. dev only:
+   - Re-run build, lint, test. Fix failures before going on.
+   - On the branch: add approved follow-ups (ids from the current counter), **Complete** the item.
+     Commit `backlog: complete <id>`.
+3. `ExitWorktree` with `action: keep`; the session is back in the main checkout.
+4. `git pull --ff-only`. Note `main`'s sha, then `git merge --ff-only <branch>`.
+   Refused (`main` moved since the sync): re-enter the worktree, repeat from step 1.
+5. `git push`. Rejected: `git reset --hard <noted sha>` to undo the fast-forward, re-enter the worktree, repeat from step 1.
+6. `git worktree remove .claude/worktrees/<branch>`, `git branch -d <branch>`.
+
+## Conflicts
+- Stop. Report the conflicting files and a proposed resolution for each, then **gate: approve | revise | discuss**.
+- `Next id` conflict (another session added items): propose renumbering this branch's new items from the current counter,
+  including every reference to them.
+- On approve: rebase again and apply the resolution. dev: re-run build, lint, test. Continue to the next gate, or with landing.
+- Never resolve a conflict without approval.
+
+## Rules
+- In the main checkout, only the **Claim** and **Land** steps commit, reset, or move `main`.
+- Main checkout dirty at any step: stop and tell the user; never stash, reset, or discard there.
+- Never commit, reset, or discard in another session's worktree.
+- `.claude/worktrees/` is gitignored.
+
+## Resuming
+- The run's worktree already exists: enter it (`EnterWorktree` with `path`), find where the run left off from its commits
+  and uncommitted changes, and continue.
+- dev, item **In progress** with no worktree: another session or machine has it. Stop and tell the user.
