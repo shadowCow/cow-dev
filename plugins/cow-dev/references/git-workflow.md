@@ -45,7 +45,10 @@ Runs only as the first step of **Land**, in both skills; never between gates. En
 4. `git pull --ff-only`. Note `main`'s sha, then `git merge --ff-only <branch>`.
    Refused (`main` moved since the sync): re-enter the worktree, repeat from step 1.
 5. `git push`. Rejected: `git reset --hard <noted sha>` to undo the fast-forward, re-enter the worktree, repeat from step 1.
-6. `git worktree remove .claude/worktrees/<branch>`, `git branch -d <branch>`.
+6. Confirm the branch landed: `git fetch origin`, then `git merge-base --is-ancestor <branch> origin/main`.
+   Non-zero exit: remove nothing; find which step failed and resume from there.
+7. Only then, in a separate command: `git worktree remove .claude/worktrees/<branch>`, `git branch -d <branch>`.
+   Never `--force` or `-D`; a refusal means something hasn't landed. Stop and tell the user.
 
 ## Conflicts
 - Stop. Report the conflicting files and a proposed resolution for each, then **gate: approve | revise | discuss**.
@@ -58,6 +61,8 @@ Runs only as the first step of **Land**, in both skills; never between gates. En
 - Inside a worktree, git runs only on that worktree. Never `git -C <other-path>` or `cd` out; the harness refuses it.
   Work that needs the main checkout (claim, land, worktree removal) happens only after `ExitWorktree` or before entering.
 - In the main checkout, only the **Claim** and **Land** steps commit, reset, or move `main`.
+- **Land** steps 4–7: run each step as its own command and check its result before the next. Never pipe `git merge` or
+  `git push` (`| tail` hides the failure); use `-q` for less output.
 - Main checkout dirty at any step: stop and tell the user; never stash, reset, or discard there.
 - Never commit, reset, or discard in another session's worktree.
 - `.claude/worktrees/` is gitignored.
@@ -65,4 +70,5 @@ Runs only as the first step of **Land**, in both skills; never between gates. En
 ## Resuming
 - The run's worktree already exists: enter it (`EnterWorktree` with `path`), find where the run left off from its commits
   and uncommitted changes, and continue.
-- dev, item **In progress** with no worktree: another session or machine has it. Stop and tell the user.
+- Branch exists but its worktree doesn't: `git worktree add .claude/worktrees/<branch> <branch>`, enter it, and continue.
+- dev, item **In progress** with no worktree or local branch: another session or machine has it. Stop and tell the user.
